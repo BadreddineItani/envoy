@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package envoy.extensions.health_check.event_sinks.grpc.v3;
+
+import "envoy/config/core/v3/grpc_service.proto";
+import "validate/validate.proto";
+import "udpa/annotations/status.proto";
+
+
+option java_package = "io.envoyproxy.envoy.extensions.health_check.event_sinks.grpc.v3";
+option java_outer_classname = "GrpcProto";
+option java_multiple_files = true;
+option go_package = "github.com/envoyproxy/go-control-plane/envoy/extensions/health_check/event_sinks/grpc/v3;grpcv3";
+option (udpa.annotations.file_status).package_version_status = ACTIVE;
+
+// [#protodoc-title: Health Check Log File Sink]
+// [#extension: envoy.health_check.event_sinks.grpc]
+
+// Health check event file sink.
+// The health check event will be converted to JSON.
+message GrpcHealthCheckEventSinkConfig {
+  config.core.v3.GrpcService grpc_service = 1 [(validate.rules).message = {required: true}];
+}   

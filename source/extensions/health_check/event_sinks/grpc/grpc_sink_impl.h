@@ -1,8 +1,10 @@
 #pragma once
 
-#include "envoy/upstream/health_check_event_sink.h"
+#include "source/extensions/health_check/event_sinks/grpc/grpc_sink_impl.h"
+
 #include "envoy/extensions/health_check/event_sinks/grpc/v3/grpc.pb.h"
 #include "envoy/extensions/health_check/event_sinks/grpc/v3/grpc.pb.validate.h"
+#include "envoy/upstream/health_check_event_sink.h"
 
 namespace Envoy {
 namespace Upstream {
@@ -10,7 +12,7 @@ namespace Upstream {
 class HealthCheckEventGrpcSink : public HealthCheckEventSink {
 public:
     explicit HealthCheckEventGrpcSink(
-            const envoy::extensions::health_check::event_sinks::grpc::v3::HealthCheckEventGrpcSink& config);
+            const envoy::extensions::health_check::event_sinks::grpc::v3::GrpcHealthCheckEventSinkConfig& config);
 
     void log(envoy::data::core::v3::HealthCheckEvent event) override;
 
@@ -30,7 +32,7 @@ public:
 
     ProtobufTypes::MessagePtr createEmptyConfigProto() override {
         return ProtobufTypes::MessagePtr{
-                new envoy::extensions::health_check::event_sinks::grpc::v3::HealthCheckEventGrpcSink()};
+                new envoy::extensions::health_check::event_sinks::grpc::v3::GrpcHealthCheckEventSinkConfig()};
     }
 };
 } // namespace Upstream

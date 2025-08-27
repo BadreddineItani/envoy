@@ -257,6 +257,7 @@ proto_library(
         "//envoy/extensions/geoip_providers/common/v3:pkg",
         "//envoy/extensions/geoip_providers/maxmind/v3:pkg",
         "//envoy/extensions/health_check/event_sinks/file/v3:pkg",
+        "//envoy/extensions/health_check/event_sinks/grpc/v3:pkg",
         "//envoy/extensions/health_checkers/redis/v3:pkg",
         "//envoy/extensions/health_checkers/thrift/v3:pkg",
         "//envoy/extensions/http/cache/file_system_http_cache/v3:pkg",
